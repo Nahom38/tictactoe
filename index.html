@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Neon Tic Tac Toe</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body class="dark">
+
+<!-- Background Animation -->
+<div class="animated-bg"></div>
+
+<!-- 1. Welcome Screen -->
+<div id="welcomeScreen" class="screen">
+  <h1> Made by Nahom Worku & ChatGPT</h1>
+</div>
+
+<!-- 2. Main Menu -->
+<div id="menuScreen" class="screen hidden">
+  <h1>Neon Tic Tac Toe</h1>
+  <button onclick="goToSettings()">Settings</button>
+  <button onclick="goToGame()">Start Game</button>
+  <button onclick="toggleTheme()">Toggle Theme</button>
+</div>
+
+<!-- 3. Settings Screen -->
+<div id="settingsScreen" class="screen hidden">
+  <h2>Settings</h2>
+
+  <label>Choose Game Mode:</label>
+  <select id="gameMode">
+    <option value="pvp">Player vs Player</option>
+    <option value="cpu-easy">Robot - Easy</option>
+    <option value="cpu-medium">Robot - Medium</option>
+    <option value="cpu-hard">Robot - Hard</option>
+    <option value="cpu-expert">Robot - Expert</option>
+    <option value="cpu-impossible">Robot - Impossible</option>
+  </select>
+
+  <label>Player 1 Emoji:</label>
+  <input type="text" id="player1Symbol" maxlength="2" value="" />
+
+  <label>Player 2 Emoji / Robot:</label>
+  <input type="text" id="player2Symbol" maxlength="2" value="" />
+
+  <label>OR upload avatars:</label><br>
+  <input type="file" id="player1Avatar" accept="image/*" />
+  <input type="file" id="player2Avatar" accept="image/*" />
+
+  <br/><br/>
+  <button onclick="toggleSound()">Toggle Sound</button>
+  <button onclick="toggleMusic()">Toggle Music</button>
+  <br/><br/>
+  <button onclick="backToMenu()">Back</button>
+</div>
+
+<!-- 4. Game Screen -->
+<div id="gameScreen" class="screen hidden">
+  <div class="scoreboard">
+    <p id="scoreboardText">Score — Player 1: 0 | Player 2 / Robot: 0</p>
+  </div>
+
+  <div class="game-board" id="gameBoard"></div>
+  <div class="status" id="statusText"></div>
+
+  <button onclick="resetGame()" class="reset-btn">Reset Game</button>
+  <button onclick="backToMenu()">Menu</button>
+</div>
+
+<!-- Sounds -->
+<audio id="clickSound" src="sounds/click.wav"></audio>
+<audio id="winSound" src="sounds/win.wav"></audio>
+<audio id="drawSound" src="sounds/draw.wav"></audio>
+
+<script src="script.js"></script>
+</body>
+</html>
